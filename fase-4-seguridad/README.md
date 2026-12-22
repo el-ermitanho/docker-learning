@@ -1,7 +1,7 @@
 # Fase 4 - Seguridad y monitoreo
 
 - Trivy compara las piezas de la imagen con fallos conocidos (CVE). Informa, no arregla.
-- Quitar npm de la imagen final bajo los fallos graves de 26 a 3.
+- Quitar npm bajo los fallos graves de 26 a 3; `apk upgrade` los dejo en 0.
 - La API corre con lo minimo: solo lectura, sin privilegios y con limites de memoria, CPU y procesos.
 - Prometheus guarda los numeros y Grafana los dibuja.
 - Dentro de un contenedor, `localhost` es el propio contenedor.

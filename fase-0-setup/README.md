@@ -64,3 +64,12 @@ git add .
 git commit -m "fase-0: setup Docker en Linux Mint + script instalación"
 git push origin fase-0/setup
 ```
+
+## En Windows
+
+1. Instalar Docker Desktop: `winget install Docker.DockerDesktop`
+2. Abrir Docker Desktop y esperar a que arranque.
+3. Verificar con `docker run hello-world`.
+
+En una terminal MSYS2, ejecutar `export MSYS2_ARG_CONV_EXCL="*"` en cada ventana
+para que no convierta rutas como `/var/lib` en rutas de Windows.
