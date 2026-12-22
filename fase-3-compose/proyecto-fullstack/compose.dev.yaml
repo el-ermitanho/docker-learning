@@ -1,0 +1,16 @@
+services:
+  web:
+    build:
+      target: dev
+    ports: !override
+      - "8080:5173"
+    develop:
+      watch:
+        - action: sync
+          path: ./web/src
+          target: /app/src
+  api:
+    develop:
+      watch:
+        - action: rebuild
+          path: ./api

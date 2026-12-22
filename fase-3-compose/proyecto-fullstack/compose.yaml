@@ -1,0 +1,44 @@
+name: notas
+
+services:
+  web:
+    build:
+      context: ./web
+      target: prod
+    ports:
+      - "8080:80"
+    depends_on:
+      - api
+
+  api:
+    build: ./api
+    secrets: [db_password]
+    environment:
+      PGHOST: db
+      PGUSER: postgres
+      PGPASSWORD_FILE: /run/secrets/db_password
+      PGDATABASE: postgres
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:17-alpine
+    secrets: [db_password]
+    environment:
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+    volumes:
+      - datos:/var/lib/postgresql/data
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "localhost", "-U", "postgres"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  datos:
+
+secrets:
+  db_password:
+    file: ./secrets/db_password.txt
