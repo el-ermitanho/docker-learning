@@ -10,7 +10,7 @@ Aprendizaje práctico de Docker desde cero en Linux Mint.
 | 1 | Fundamentos de contenedores | ✅ Completada | 1–2 | `fase-1/fundamentos` |
 | 2 | Redes, volúmenes y registros | ✅ Completada | 3–4 | `fase-2/redes-volumenes` |
 | 3 | Docker Compose y multi-contenedor | ✅ Completada | 5–6 | `fase-3/compose` |
-| 4 | Seguridad y monitoreo | ⏳ Pendiente | 7–8 | `fase-4/seguridad` |
+| 4 | Seguridad y monitoreo | ✅ Completada | 7–8 | `fase-4/seguridad` |
 | 5 | Orquestación y CI/CD | ⏳ Pendiente | 9–12 | `fase-5/orquestacion` |
 
 ## Entorno

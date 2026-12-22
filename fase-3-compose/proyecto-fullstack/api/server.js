@@ -4,6 +4,15 @@ const { Pool } = require("pg");
 const app = express();
 app.use(express.json());
 
+const metricas = require("prom-client");
+metricas.collectDefaultMetrics();
+const peticiones = new metricas.Counter({ name: "notas_peticiones_total", help: "Peticiones recibidas", labelNames: ["metodo", "codigo"] });
+app.get("/metrics", async (req, res) => res.type(metricas.register.contentType).send(await metricas.register.metrics()));
+app.use((req, res, next) => {
+  res.on("finish", () => peticiones.inc({ metodo: req.method, codigo: res.statusCode }));
+  next();
+});
+
 // Pool lee PGHOST, PGUSER, PGPASSWORD y PGDATABASE del entorno
 const { readFileSync } = require("fs");
 const password = readFileSync(process.env.PGPASSWORD_FILE, "utf8").trim();

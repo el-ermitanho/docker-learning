@@ -1,0 +1,28 @@
+name: monitoreo
+services:
+  prometheus:
+    image: prom/prometheus:v3.17.0
+    ports:
+      - "127.0.0.1:9090:9090"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - historial:/prometheus
+    networks: [default, notas]
+
+  grafana:
+    image: grafana/grafana:13.4.1
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - ./grafana-datos.yml:/etc/grafana/provisioning/datasources/datos.yml:ro
+      - tableros:/var/lib/grafana
+    networks: [default]
+
+networks:
+  notas:
+    name: notas_default
+    external: true
+
+volumes:
+  historial:
+  tableros:
