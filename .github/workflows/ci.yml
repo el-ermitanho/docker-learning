@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: read           # solo puede leer el repo
+  packages: write         # puede publicar imagenes
 
 jobs:
   revisar:
@@ -39,3 +40,13 @@ jobs:
       - name: Mostrar los registros si algo fallo
         if: failure()
         run: docker compose logs
+
+      - name: Publicar la imagen aprobada
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          IMAGEN="ghcr.io/${{ github.repository }}/notas-api:${GITHUB_SHA::7}"
+          echo "$TOKEN" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          docker tag notas-api "$IMAGEN"
+          docker push "$IMAGEN"
