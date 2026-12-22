@@ -1,0 +1,50 @@
+version: "3.8"
+
+services:
+  api:
+    image: ghcr.io/el-ermitanho/docker-learning/notas-api:a65f448
+    ports:
+      - "8090:3000"
+    read_only: true
+    cap_drop: [ALL]
+    secrets: [db_password]
+    environment:
+      PGHOST: db
+      PGUSER: postgres
+      PGPASSWORD_FILE: /run/secrets/db_password
+      PGDATABASE: postgres
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:3000/metrics"]
+      interval: 5s
+      timeout: 3s
+      retries: 3
+    deploy:
+      replicas: 3
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 256M
+
+  db:
+    image: postgres:17-alpine
+    secrets: [db_password]
+    environment:
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+    volumes:
+      - datos:/var/lib/postgresql/data
+    configs:
+      - source: tablas
+        target: /docker-entrypoint-initdb.d/init.sql
+    deploy:
+      replicas: 1
+
+volumes:
+  datos:
+
+configs:
+  tablas:
+    file: ../fase-3-compose/proyecto-fullstack/db/init.sql
+
+secrets:
+  db_password:
+    external: true
