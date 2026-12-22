@@ -1,44 +1,58 @@
 # Docker Learning Journey 🐳
 
-Aprendizaje práctico de Docker desde cero en Linux Mint.
+[![CI](https://github.com/el-ermitanho/docker-learning/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/el-ermitanho/docker-learning/actions/workflows/ci.yml)
+
+Aprendizaje práctico de Docker desde cero, fase por fase, con una aplicación real como hilo conductor.
+
+## El proyecto: aplicación de notas
+
+| Servicio | Tecnología | Función |
+|----------|------------|---------|
+| `web` | nginx (compilado con Vite) | Página y entrada a la API |
+| `api` | Node.js y Express | Lee y guarda notas |
+| `db` | PostgreSQL 17 | Almacena los datos |
+
+- Contraseña entregada como secreto, fuera de la imagen y de Git.
+- API en solo lectura, sin privilegios y con límites de recursos.
+- Escaneo con Trivy: de 26 fallos graves a 0.
+- Monitoreo con Prometheus y Grafana.
+- CI/CD: GitHub construye, prueba, escanea y publica la imagen.
+- Despliegue con varias copias en Docker Swarm.
+
+## Cómo ejecutarlo
+
+Requiere Docker con Compose v2. En una terminal Bash:
+
+```bash
+git clone https://github.com/el-ermitanho/docker-learning.git
+cd docker-learning/fase-3-compose/proyecto-fullstack
+mkdir -p secrets
+printf 'elige-una-contrasena' > secrets/db_password.txt
+docker compose up -d --build
+```
+
+Abrir http://localhost:8080. Para apagarlo: `docker compose down`.
 
 ## Progreso
 
-| Fase | Tema | Estado | Semanas | Branch |
-|------|------|--------|---------|--------|
-| 0 | Setup y configuración | ✅ Completada | 1 | `fase-0/setup` |
-| 1 | Fundamentos de contenedores | ✅ Completada | 1–2 | `fase-1/fundamentos` |
-| 2 | Redes, volúmenes y registros | ✅ Completada | 3–4 | `fase-2/redes-volumenes` |
-| 3 | Docker Compose y multi-contenedor | ✅ Completada | 5–6 | `fase-3/compose` |
-| 4 | Seguridad y monitoreo | ✅ Completada | 7–8 | `fase-4/seguridad` |
-| 5 | Orquestación y CI/CD | ✅ Completada | 9–12 | `fase-5/orquestacion` |
+| Fase | Tema | Estado |
+|------|------|--------|
+| 0 | [Setup y configuración](fase-0-setup/) | ✅ Completada |
+| 1 | [Fundamentos de contenedores](fase-1-fundamentos/) | ✅ Completada |
+| 2 | [Redes, volúmenes y registros](fase-2-redes-volumenes/) | ✅ Completada |
+| 3 | [Docker Compose y multi-contenedor](fase-3-compose/) | ✅ Completada |
+| 4 | [Seguridad y monitoreo](fase-4-seguridad/) | ✅ Completada |
+| 5 | [CI/CD y orquestación con Swarm](fase-5-orquestacion/) | ✅ Completada |
+| 6 | Respaldos y alertas | 🔄 En progreso |
+| 7 | Kubernetes | ⏳ Pendiente |
+
+Cada carpeta tiene su propio README con lo aprendido.
 
 ## Entorno
 
-- **OS:** Linux Mint 22 (base Ubuntu 24.04 Noble)
-- **Docker Engine:** instalado vía repositorio oficial
-- **Docker Compose:** v2 (plugin)
-- **Buildx:** incluido
-
-## Estructura del repositorio
-
-```
-docker-learning/
-├── fase-0-setup/           # Instalación y configuración inicial
-├── fase-1-fundamentos/     # Imágenes, contenedores, Dockerfile, CLI
-├── fase-2-redes-volumenes/ # Redes, volúmenes, registros
-├── fase-3-compose/         # Docker Compose, stacks multi-servicio
-├── fase-4-seguridad/       # Hardening, escaneo, monitoreo
-└── fase-5-orquestacion/    # Swarm, Kubernetes intro, CI/CD
-```
-
-## Aprendizajes por semana
-
-### Semana 1 — Setup
-- Instalación de Docker Engine en Linux Mint (forzando base Ubuntu noble)
-- Configuración de usuario sin sudo
-- Verificación con `hello-world` y primeros comandos
+- **Fase 0:** Linux Mint 22 con Docker Engine.
+- **Desde la fase 1:** Windows con Docker Desktop y terminal MSYS2.
 
 ---
 
-*Actualizado: Mayo 2026*
+*Actualizado: diciembre de 2026*
