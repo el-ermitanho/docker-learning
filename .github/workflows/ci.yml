@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:                    # cada vez que subes codigo
+  schedule:
+    - cron: "0 12 * * 1"   # y cada lunes, aunque nadie suba nada
+
+permissions:
+  contents: read           # solo puede leer el repo
+
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: fase-3-compose/proyecto-fullstack
+    steps:
+      - name: Descargar el codigo
+        uses: actions/checkout@v7
+
+      - name: Crear una contrasena desechable
+        run: |
+          mkdir -p secrets
+          openssl rand -hex 16 > secrets/db_password.txt
+
+      - name: Construir y levantar
+        run: docker compose up -d --build
+
+      - name: Probar que la API responde
+        run: curl --fail --retry 10 --retry-delay 2 --retry-all-errors localhost:8080/api/notas
+
+      - name: Buscar fallos graves
+        run: |
+          mkdir -p /tmp/scan
+          docker save -o /tmp/scan/api.tar notas-api
+          docker run --rm -v /tmp/scan:/scan:ro aquasec/trivy:0.77.0 image --input /scan/api.tar --scanners vuln --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1
+
+      - name: Mostrar los registros si algo fallo
+        if: failure()
+        run: docker compose logs
