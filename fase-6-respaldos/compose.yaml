@@ -1,0 +1,24 @@
+name: respaldos
+services:
+  respaldo:
+    image: postgres:17-alpine
+    init: true
+    restart: unless-stopped
+    entrypoint: ["sh", "/respaldo.sh"]
+    secrets: [db_password]
+    environment:
+      PGHOST: db
+      PGUSER: postgres
+      PGDATABASE: postgres
+      CADA_SEGUNDOS: ${CADA_SEGUNDOS:-86400}
+    volumes:
+      - ./respaldo.sh:/respaldo.sh:ro
+      - ./copias:/copias
+    networks: [notas]
+networks:
+  notas:
+    name: notas_default
+    external: true
+secrets:
+  db_password:
+    file: ../fase-3-compose/proyecto-fullstack/secrets/db_password.txt
