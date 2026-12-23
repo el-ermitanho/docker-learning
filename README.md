@@ -43,7 +43,7 @@ Abrir http://localhost:8080. Para apagarlo: `docker compose down`.
 | 3 | [Docker Compose y multi-contenedor](fase-3-compose/) | ✅ Completada |
 | 4 | [Seguridad y monitoreo](fase-4-seguridad/) | ✅ Completada |
 | 5 | [CI/CD y orquestación con Swarm](fase-5-orquestacion/) | ✅ Completada |
-| 6 | Respaldos y alertas | 🔄 En progreso |
+| 6 | [Respaldos y alertas](fase-6-respaldos/) | ✅ Completada |
 | 7 | Kubernetes | ⏳ Pendiente |
 
 Cada carpeta tiene su propio README con lo aprendido.
