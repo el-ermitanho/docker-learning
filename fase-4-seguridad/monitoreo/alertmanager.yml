@@ -1,0 +1,15 @@
+route:
+  receiver: telegram
+  group_wait: 10s          # espera por si llegan varias juntas
+  group_interval: 30s      # cada cuanto revisa si hubo cambios
+  repeat_interval: 4h      # si sigue fallando, lo recuerda cada 4 horas
+
+receivers:
+  - name: telegram
+    telegram_configs:
+      - bot_token_file: /run/secrets/telegram_token
+        chat_id_file: /run/secrets/telegram_chat
+        parse_mode: ""
+        message: |-
+          {{ range .Alerts }}{{ if eq .Status "firing" }}🔴 FALLA{{ else }}🟢 RESUELTO{{ end }}: {{ .Annotations.summary }}
+          {{ end }}

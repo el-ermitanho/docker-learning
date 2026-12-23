@@ -1,0 +1,14 @@
+groups:
+  - name: notas
+    rules:
+      - alert: ApiCaida
+        expr: up{job="api"} == 0
+        for: 30s
+        annotations:
+          summary: "La API no responde"
+
+      - alert: ApiConErrores
+        expr: sum(rate(notas_peticiones_total{codigo=~"5.."}[1m])) > 0
+        for: 30s
+        annotations:
+          summary: "La API responde, pero con errores internos"

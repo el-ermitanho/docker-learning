@@ -6,8 +6,18 @@ services:
       - "127.0.0.1:9090:9090"
     volumes:
       - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./alertas.yml:/etc/prometheus/alertas.yml:ro
       - historial:/prometheus
     networks: [default, notas]
+
+  alertmanager:
+    image: prom/alertmanager:v0.35.1
+    ports:
+      - "127.0.0.1:9093:9093"
+    volumes:
+      - ./alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro
+    secrets: [telegram_token, telegram_chat]
+    networks: [default]
 
   grafana:
     image: grafana/grafana:13.4.1
@@ -26,3 +36,9 @@ networks:
 volumes:
   historial:
   tableros:
+
+secrets:
+  telegram_token:
+    file: ./secrets/telegram_token
+  telegram_chat:
+    file: ./secrets/telegram_chat
