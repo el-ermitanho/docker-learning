@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment            # el gerente
+metadata:
+  name: saludo
+spec:
+  replicas: 3               # quiero siempre 3
+  selector:
+    matchLabels:
+      app: saludo           # cuida a los pods con esta etiqueta
+  template:                 # molde para crear cada pod
+    metadata:
+      labels:
+        app: saludo
+    spec:
+      containers:
+        - name: saludo
+          image: traefik/whoami:v1.10
+          ports:
+            - containerPort: 80
+---
+apiVersion: v1
+kind: Service               # la direccion fija
+metadata:
+  name: saludo
+spec:
+  selector:
+    app: saludo             # envia visitas a los pods con esta etiqueta
+  ports:
+    - port: 80

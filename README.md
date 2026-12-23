@@ -17,7 +17,7 @@ Aprendizaje práctico de Docker desde cero, fase por fase, con una aplicación r
 - Escaneo con Trivy: de 26 fallos graves a 0.
 - Monitoreo con Prometheus y Grafana.
 - CI/CD: GitHub construye, prueba, escanea y publica la imagen.
-- Despliegue con varias copias en Docker Swarm.
+- Despliegue con varias copias en Docker Swarm y Kubernetes.
 
 ## Cómo ejecutarlo
 
@@ -44,7 +44,7 @@ Abrir http://localhost:8080. Para apagarlo: `docker compose down`.
 | 4 | [Seguridad y monitoreo](fase-4-seguridad/) | ✅ Completada |
 | 5 | [CI/CD y orquestación con Swarm](fase-5-orquestacion/) | ✅ Completada |
 | 6 | [Respaldos y alertas](fase-6-respaldos/) | ✅ Completada |
-| 7 | Kubernetes | ⏳ Pendiente |
+| 7 | [Kubernetes](fase-7-kubernetes/) | ✅ Completada |
 
 Cada carpeta tiene su propio README con lo aprendido.
 
