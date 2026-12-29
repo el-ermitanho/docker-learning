@@ -1,0 +1,27 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      acciones:
+        patterns: ["*"]
+  - package-ecosystem: docker
+    directories:
+      - /fase-1-fundamentos/*
+      - /fase-2-redes-volumenes/*
+      - /fase-3-compose/proyecto-fullstack/*
+    schedule:
+      interval: monthly
+    groups:
+      imagenes:
+        patterns: ["*"]
+  - package-ecosystem: npm
+    directories:
+      - /fase-3-compose/proyecto-fullstack/*
+    schedule:
+      interval: monthly
+    groups:
+      npm:
+        patterns: ["*"]
